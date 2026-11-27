@@ -72,6 +72,13 @@ h2{font-family:"Rozha One",serif;font-size:clamp(30px,5vw,44px);line-height:1.1;
 .names{font-family:"Rozha One",serif;font-size:clamp(32px,5.4vw,50px);line-height:1.1;margin-top:14px}
 .names small{font-family:Mukta;font-size:16px;color:var(--soft);font-weight:500}
 .amp{font-family:"Yatra One",serif;color:var(--olive);font-size:28px;display:block;margin:2px 0}
+.pb{margin-top:20px;display:inline-flex;flex-direction:column;align-items:center}
+.pbtag{background:var(--rose);color:#fff;font:400 22px "Yatra One",serif;padding:4px 22px;border-radius:12px 12px 0 0;position:relative;z-index:1;margin-bottom:-2px;
+ animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 18px 2px var(--gold)}}
+.pb .date{margin-top:0;box-shadow:0 0 0 4px rgb(201 130 16/.18)}
+.pbsub{margin-top:8px;font-weight:700;color:var(--rose);font-size:15px}
+@media(prefers-reduced-motion:reduce){.pbtag{animation:none}}
 .date{margin-top:18px;display:inline-flex;align-items:stretch;border:2px solid var(--gold);border-radius:16px;overflow:hidden;background:var(--panel)}
 .date div{padding:8px 16px;line-height:1.25}
 .date b{font-family:"Rozha One",serif;font-weight:400;font-size:40px;color:var(--rose);display:block}
@@ -174,7 +181,7 @@ footer .tel{color:#fff}
   <div class="seal">
     <div class="om">ॐ</div>
     <h1>शुभ विवाह</h1>
-    <p>धारा सिंह <span style="color:#e9b44c">❦</span> आरती<br>11 दिसम्बर 2026</p>
+    <p>धारा सिंह <span style="color:#e9b44c">❦</span> आरती<br>प्रीतिभोज — गुरुवार, 10 दिसम्बर 2026</p>
     <button class="btn" id="openBtn" type="button">निमंत्रण खोलें</button>
     <small>♫ संगीत के साथ खुलेगा</small>
   </div>
@@ -199,7 +206,11 @@ footer .tel{color:#fff}
       <div class="shri">॥ श्री गणेशाय नमः ॥</div>
       <h1 class="title">शुभ विवाह</h1>
       <div class="names">धारा सिंह <small>(जगदीश)</small><span class="amp">संग</span>आरती</div>
-      <div class="date"><div><b>11</b></div><div>दिसम्बर 2026<span>शुक्रवार · सीकर</span></div></div>
+      <div class="pb">
+        <div class="pbtag">प्रीतिभोज</div>
+        <div class="date"><div><b>10</b></div><div>दिसम्बर 2026<span>गुरुवार · दोपहर 11:15 बजे से</span></div></div>
+        <div class="pbsub">आपके आगमन तक · मान जी की ढाणी, घाटवा</div>
+      </div>
       <a class="cue" href="#shlok">आगे देखें ↓</a>
     </div>
   </div>
