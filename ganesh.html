@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>शुभ विवाह — धारा सिंह संग आरती</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Yatra+One&family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, festive, royal-Rajasthani — a shaadi patrika that opens like palace doors
+   IDEA: the chhatri from the couple's photo — domed arches, carved doors, marigold toran
+   PICTURE: the couple's photo inside a chhatri-shaped gold frame, under a genda toran
+   COLOUR and TYPE: rose/maroon ground, gold accent, olive green (lehenga) as support; Yatra One + Rozha One, Mukta body
+   LAYOUT: door cover → photo hero → shlok → nimantran → date+countdown → shagun ke pal → sthal → parivar → badhai → footer */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fdeef1,#2a0d16);--bg2:light-dark(#fff8f5,#35111d);--panel:light-dark(#ffffff,#41182a);
+ --ink:light-dark(#4a0f24,#fbe3e8);--soft:light-dark(#7a3a50,#e7b9c6);--rose:light-dark(#b8174f,#ff7aa8);
+ --gold:light-dark(#c98210,#f5b942);--olive:light-dark(#5d6b1e,#b9c96a);--line:light-dark(#f0c3cf,#5b2538);--petal:light-dark(#f6a5bd,#b9476f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden;height:100svh}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h2{font-family:"Rozha One",serif;font-size:clamp(30px,5vw,44px);line-height:1.1;color:var(--rose);text-align:center}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px);position:relative}
+.wrap{max-width:1080px;margin:0 auto}
+.sub{text-align:center;color:var(--soft);margin:8px auto 28px;max-width:60ch}
+.orn{display:block;width:180px;height:22px;margin:10px auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--rose);
+ background:transparent;color:var(--rose);font:700 16px Mukta,sans-serif;cursor:pointer;text-decoration:none}
+.btn.fill{background:var(--rose);color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* cover doors */
+#cover{position:fixed;inset:0;z-index:50;display:flex;perspective:1400px}
+.door{flex:1;background:#7a1236;position:relative;transition:transform 1.6s cubic-bezier(.6,.05,.25,1);
+ background-image:radial-gradient(circle at 50% 50%,rgb(255 210 120/.18) 0 2px,transparent 3px),linear-gradient(#8e1a43,#5e0c29);background-size:26px 26px,100% 100%}
+.door::after{content:"";position:absolute;inset:18px;border:2px solid #e9b44c;border-radius:140px 140px 8px 8px/110px 110px 8px 8px;opacity:.75}
+.door.l{transform-origin:left center;border-right:2px solid #e9b44c}.door.r{transform-origin:right center;border-left:2px solid #e9b44c}
+#cover.open .door.l{transform:rotateY(-105deg)}#cover.open .door.r{transform:rotateY(105deg)}
+#cover.gone{display:none}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fde7b0;z-index:2;width:min(90vw,420px);transition:opacity .5s}
+#cover.open .seal{opacity:0}
+.seal .om{width:92px;height:92px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:#e9b44c;color:#7a1236;
+ font:44px "Yatra One",serif;box-shadow:0 0 0 6px rgb(233 180 76/.3),0 10px 30px rgb(0 0 0/.35)}
+.seal h1{font-family:"Yatra One",serif;font-size:clamp(38px,9vw,58px);line-height:1.1;color:#fff}
+.seal p{margin:8px 0 22px;font-size:18px}
+.seal .btn{background:#e9b44c;border-color:#e9b44c;color:#5e0c29;font-size:18px}
+.seal small{display:block;margin-top:12px;opacity:.85;font-size:14px}
+
+/* music toggle */
+#music{position:fixed;right:14px;bottom:14px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:var(--panel);
+ color:var(--rose);font-size:22px;cursor:pointer;box-shadow:0 8px 20px rgb(0 0 0/.2)}
+#music.on{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* hero */
+.hero{min-height:100svh;padding:110px max(4vw,14px) 50px;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 35%,var(--bg2),var(--bg) 72%);display:grid;place-items:center}
+.toran{position:absolute;top:0;left:0;width:100%;height:110px;pointer-events:none}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center;max-width:1040px;width:100%}
+.frame{position:relative;max-width:420px;margin:0 auto;width:100%}
+.frame .ph{aspect-ratio:3/4;border-radius:50% 50% 14px 14px/34% 34% 14px 14px;overflow:hidden;border:4px solid var(--gold);
+ outline:1px solid var(--gold);outline-offset:8px;box-shadow:0 34px 60px -28px rgb(110 20 50/.55)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.frame .dome{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:62px}
+.htxt{text-align:center}
+.shri{font-family:"Yatra One",serif;color:var(--gold);font-size:22px}
+.title{font-family:"Yatra One",serif;font-size:clamp(48px,8vw,82px);line-height:1.05;color:var(--rose);margin-top:6px}
+.names{font-family:"Rozha One",serif;font-size:clamp(32px,5.4vw,50px);line-height:1.1;margin-top:14px}
+.names small{font-family:Mukta;font-size:16px;color:var(--soft);font-weight:500}
+.amp{font-family:"Yatra One",serif;color:var(--olive);font-size:28px;display:block;margin:2px 0}
+.pb{margin-top:20px;display:inline-flex;flex-direction:column;align-items:center}
+.pbtag{background:var(--rose);color:#fff;font:400 22px "Yatra One",serif;padding:4px 22px;border-radius:12px 12px 0 0;position:relative;z-index:1;margin-bottom:-2px;
+ animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 18px 2px var(--gold)}}
+.pb .date{margin-top:0;box-shadow:0 0 0 4px rgb(201 130 16/.18)}
+.pbsub{margin-top:8px;font-weight:700;color:var(--rose);font-size:15px}
+@media(prefers-reduced-motion:reduce){.pbtag{animation:none}}
+.vcard{margin:16px auto 0;max-width:360px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--olive);border-radius:16px;padding:12px 16px 14px}
+.vlb{font:400 20px "Rozha One",serif;color:var(--olive)}
+.vcard p{margin:2px 0 10px;font-size:15px;line-height:1.5}
+.vcard .btn{min-height:42px;padding:8px 16px;font-size:15px}
+.date{margin-top:18px;display:inline-flex;align-items:stretch;border:2px solid var(--gold);border-radius:16px;overflow:hidden;background:var(--panel)}
+.date div{padding:8px 16px;line-height:1.25}
+.date b{font-family:"Rozha One",serif;font-weight:400;font-size:40px;color:var(--rose);display:block}
+.date div+div{border-left:2px solid var(--gold);display:flex;flex-direction:column;justify-content:center;text-align:left;font-weight:700}
+.date span{font-weight:500;color:var(--soft);font-size:15px}
+.cue{display:block;margin-top:18px;color:var(--rose);font-weight:700;text-decoration:none}
+
+/* shlok */
+.shlok{background:var(--olive);color:#fff8e6;text-align:center}
+.shlok p{font-family:"Rozha One",serif;font-size:clamp(20px,3vw,28px);line-height:1.5;margin:0 auto;max-width:34ch}
+.shlok small{display:block;margin-top:14px;font-family:Mukta;font-size:16px;opacity:.9}
+
+/* invite */
+.invite{text-align:center}
+.invite p{max-width:62ch;margin:0 auto}
+.side{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(12px,3vw,32px);align-items:center;margin-top:26px}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+.pc .lb{color:var(--olive);font-weight:700;font-size:15px}
+.person{font-family:"Rozha One",serif;font-size:clamp(30px,4.6vw,42px);line-height:1.1;margin:4px 0 8px}
+.rel{color:var(--soft);font-size:16px;line-height:1.6;margin:0}
+.sang{font-family:"Yatra One",serif;color:var(--rose);font-size:30px}
+.mangal{font-family:"Yatra One",serif;font-size:clamp(30px,5vw,44px);color:var(--rose);margin-top:28px}
+
+/* countdown */
+.cdband{background:var(--bg2);text-align:center}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:620px;margin:0 auto}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 8px 8px;padding:16px 4px}
+.cell b{display:block;font-family:"Rozha One",serif;font-weight:400;font-size:clamp(30px,7vw,50px);line-height:1;color:var(--rose)}
+.cell span{font-size:14px;color:var(--soft)}
+
+/* programme */
+.prog{list-style:none;margin:0 auto;padding:0;max-width:780px;position:relative}
+.prog::before{content:"";position:absolute;left:calc(8.5em + 9px);top:10px;bottom:10px;width:2px;background:var(--line)}
+.prog li{display:grid;grid-template-columns:8.5em 20px minmax(0,1fr);gap:16px;padding:16px 0;align-items:start}
+.prog .t{font-family:"Rozha One",serif;font-size:22px;color:var(--rose);text-align:right;line-height:1.2}
+.prog .t small{display:block;font-family:Mukta;font-size:14px;color:var(--soft);white-space:nowrap}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--gold);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--gold);margin-top:6px;position:relative}
+.prog h3{font-family:"Rozha One",serif;font-size:24px;line-height:1.2}
+.prog p{margin:2px 0 0;color:var(--soft);font-size:16px}
+.prog li.hi h3{color:var(--olive)}
+.note{max-width:780px;margin:22px auto 0;text-align:center;background:var(--panel);border:1px dashed var(--gold);border-radius:14px;padding:12px 16px;font-weight:500}
+
+/* barat + quote */
+.barat{background:var(--rose);color:#fff;text-align:center}
+.barat h2{color:#fff}
+.barat p{max-width:56ch;margin:12px auto 0;font-size:19px}
+.quote{text-align:center;font-family:"Yatra One",serif;font-size:clamp(28px,5vw,44px);color:var(--rose);line-height:1.3}
+.quote small{display:block;font-family:Mukta;font-size:17px;color:var(--soft);margin-top:10px}
+
+/* venue */
+.venue{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;max-width:900px;margin:0 auto}
+.vc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center}
+.vc h3{font-family:"Rozha One",serif;color:var(--rose);font-size:24px}
+.vc p{margin:6px 0 14px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.tel{font-weight:700;white-space:nowrap;color:var(--ink)}
+#msg{min-height:26px;text-align:center;color:var(--rose);font-weight:700;margin-top:8px}
+
+/* family */
+.famband{background:var(--bg2)}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-align:center}
+.box h3{font-family:"Rozha One",serif;color:var(--rose);font-size:22px;margin-bottom:6px}
+.box p{margin:0;font-size:16px}
+.big{grid-column:1/-1;border:2px solid var(--gold)}
+.big p{font-size:clamp(18px,2.6vw,22px);font-weight:500}
+
+/* badhai */
+.wish{max-width:560px;margin:0 auto;display:grid;gap:12px}
+.wish label{font-weight:700;font-size:15px}
+.wish input,.wish textarea{width:100%;font:16px Mukta,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-top:4px}
+.wish textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px Mukta,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chips button:hover{border-color:var(--rose)}
+.wish small{color:var(--soft);font-size:14px}
+
+footer{text-align:center;padding:40px 16px 90px;background:#5e0c29;color:#fde7ee}
+footer b{font-family:"Yatra One",serif;color:#f5c45a;font-size:28px;font-weight:400;display:block}
+footer p{margin:6px 0}
+footer .tel{color:#fff}
+
+.petal{position:fixed;top:-20px;width:14px;height:18px;background:var(--petal);border-radius:80% 0 80% 0;opacity:.85;pointer-events:none;z-index:45;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}.door{transition:none}#music.on{animation:none}html{scroll-behavior:auto}}
+@media(max-width:760px){.heroin{grid-template-columns:minmax(0,1fr)}.frame{max-width:330px}.hero{padding-top:100px}
+ .side{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .prog::before{left:9px}.prog li{grid-template-columns:20px minmax(0,1fr);gap:12px}
+ .prog .t{grid-column:2;grid-row:1;text-align:left;font-size:19px}.prog .t small{display:inline;margin-left:8px}
+ .dot{grid-column:1;grid-row:1/3}.prog li>div:last-child{grid-column:2}
+ .count{gap:6px}.cell{padding:12px 2px}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="cover" role="dialog" aria-label="निमंत्रण">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="seal">
+    <div class="om">ॐ</div>
+    <h1>शुभ विवाह</h1>
+    <p>धारा सिंह <span style="color:#e9b44c">❦</span> आरती<br>प्रीतिभोज — गुरुवार, 10 दिसम्बर 2026</p>
+    <button class="btn" id="openBtn" type="button">निमंत्रण खोलें</button>
+    <small>♫ संगीत के साथ खुलेगा</small>
+  </div>
+</div>
+
+<button id="music" type="button" aria-label="संगीत चालू / बंद" title="संगीत">♫</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="g"><circle r="9" fill="#f59e0b"/><circle r="5.5" fill="#fbbf24"/><circle r="2" fill="#b45309"/></g>
+  <g id="lf"><path d="M0 0 C 8 10, 8 24, 0 34 C -8 24,-8 10,0 0Z" fill="#4f8f3a"/></g>
+  <symbol id="ornament" viewBox="0 0 180 22"><path d="M0 11 H70 M110 11 H180" stroke="currentColor" stroke-width="1.5"/><path d="M90 1 L100 11 L90 21 L80 11Z" fill="currentColor"/><circle cx="74" cy="11" r="3" fill="currentColor"/><circle cx="106" cy="11" r="3" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="hero" id="top">
+  <svg class="toran" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><rect width="1200" height="6" fill="#b8174f"/><g id="row"></g></svg>
+  <div class="heroin">
+    <div class="frame">
+      <svg class="dome" viewBox="0 0 62 46" aria-hidden="true"><path d="M31 2 v8" stroke="#c98210" stroke-width="3"/><circle cx="31" cy="4" r="4" fill="#c98210"/><path d="M4 44 C 4 18, 58 18, 58 44Z" fill="#c98210"/><path d="M14 44 C 16 28, 46 28, 48 44" fill="none" stroke="#fde68a" stroke-width="2"/></svg>
+      <div class="ph"><img src="couple.jpg" alt="धारा सिंह और आरती" width="853" height="1280"></div>
+    </div>
+    <div class="htxt">
+      <div class="shri">॥ श्री गणेशाय नमः ॥</div>
+      <h1 class="title">शुभ विवाह</h1>
+      <div class="names">धारा सिंह <small>(जगदीश)</small><span class="amp">संग</span>आरती</div>
+      <div class="pb">
+        <div class="pbtag">प्रीतिभोज</div>
+        <div class="date"><div><b>10</b></div><div>दिसम्बर 2026<span>गुरुवार · दोपहर 11:15 बजे से</span></div></div>
+        <div class="pbsub">आपके आगमन तक</div>
+      </div>
+      <div class="vcard">
+        <div class="vlb">वर पक्ष स्थान</div>
+        <p>मु. पो. मान जी की ढाणी, घाटवा<br>जिला — डीडवाना-कुचामन (राजस्थान)</p>
+        <a class="btn fill" href="https://maps.app.goo.gl/34N3Xim2N3UoEDcYA">📍 मैप पर रास्ता देखें</a>
+      </div>
+      <a class="cue" href="#shlok">आगे देखें ↓</a>
+    </div>
+  </div>
+</header>
+
+<section class="band shlok" id="shlok">
+  <p>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</p>
+  <small>रिद्धि सिद्धि के साथ पधारो गौरी पुत्र गणेश। कुटुम्ब सहित सब पधारो ब्रह्मा विष्णु महेश॥</small>
+</section>
+
+<section class="band invite">
+  <div class="wrap">
+    <h2>स्नेही स्वजन</h2>
+    <svg class="orn" style="color:var(--gold)"><use href="#ornament"/></svg>
+    <p style="margin-top:12px">परमपिता परमेश्वर की असीम अनुकम्पा से</p>
+    <div class="side">
+      <div class="pc"><div class="lb">आयुष्मान</div><div class="person">धारा सिंह <span style="font-size:.45em;font-family:Mukta">(जगदीश)</span></div>
+        <p class="rel">सौपोत्र — श्रीमती नारायणी देवी – श्री कालूराम जी थोरी<br>सुपुत्र — श्रीमती गुलाबी देवी – श्री लक्ष्मणराम जी थोरी<br>निवासी — मान जी की ढाणी (घाटवा)</p></div>
+      <div class="sang">संग</div>
+      <div class="pc"><div class="lb">आयुष्मती</div><div class="person">आरती</div>
+        <p class="rel">सुपौत्री — श्रीमती सुन्दर देवी – स्व. श्री रामेश्वर लाल जी महला<br>सुपुत्री — श्रीमती भंवरी देवी – श्री महेन्द्र जी महला<br>निवासी — गुंगारा (सीकर)</p></div>
+    </div>
+    <div class="mangal">मंगल परिणयोत्सव</div>
+    <p style="margin-top:6px">की मधुर बेला पर वर-वधू को शुभाशीर्वाद प्रदान करने हेतु आप सादर आमंत्रित हैं।</p>
+  </div>
+</section>
+
+<section class="band cdband">
+  <h2>शुभ घड़ी में शेष</h2>
+  <p class="sub" id="cdText">बारात प्रस्थान — शुक्रवार, 11 दिसम्बर 2026, सायं 02:15 बजे</p>
+  <div class="count" id="count">
+    <div class="cell"><b id="d">–</b><span>दिन</span></div>
+    <div class="cell"><b id="h">–</b><span>घंटे</span></div>
+    <div class="cell"><b id="m">–</b><span>मिनट</span></div>
+    <div class="cell"><b id="s">–</b><span>सेकंड</span></div>
+  </div>
+</section>
+
+<section class="band" id="shagun">
+  <h2>शगुन के पल</h2>
+  <p class="sub">मांगलिक कार्यक्रम — मान जी की ढाणी, घाटवा</p>
+  <ul class="prog" id="prog"></ul>
+  <p class="note">नोट : कृपया महिलाओं का निमंत्रण भी इसी पत्रिका से स्वीकार करें।</p>
+</section>
+
+<section class="band barat">
+  <h2>बारात प्रस्थान</h2>
+  <p>बारात दिनांक <b>11 दिसम्बर 2026, शुक्रवार</b> को <b>सायं 02:15 बजे</b> मान जी की ढाणी, घाटवा से गुंगारा, सीकर के लिए प्रस्थान करेगी।</p>
+</section>
+
+<section class="band">
+  <div class="quote">दो परिवार, दो दिल, एक रिश्ता<small>आपकी उपस्थिति इस पावन बंधन को और भी मंगलमय बनाएगी।</small></div>
+</section>
+
+<section class="band" id="sthal" style="padding-top:0">
+  <h2>विवाह स्थल</h2>
+  <p class="sub">मैप खोलकर रास्ता देखें</p>
+  <div class="venue">
+    <div class="vc"><h3>वर पक्ष — घाटवा</h3><p>मु. पो. मान जी की ढाणी, घाटवा<br>जिला — डीडवाना-कुचामन</p>
+      <a class="btn fill" href="https://maps.app.goo.gl/34N3Xim2N3UoEDcYA">मैप देखें</a></div>
+    <div class="vc"><h3>वधू पक्ष — गुंगारा</h3><p>गुंगारा<br>जिला — सीकर (राजस्थान)</p>
+      <a class="btn fill" href="https://www.google.com/maps/search/?api=1&query=Gungara%2C+Sikar%2C+Rajasthan">मैप देखें</a></div>
+  </div>
+  <div class="acts">
+    <a class="btn" href="tel:+917425007167">कॉल करें · <span class="tel">74250 07167</span></a>
+    <a class="btn" id="cal" href="#">कैलेंडर में सेव करें</a>
+    <button class="btn" id="copy" type="button">लिंक कॉपी करें</button>
+    <a class="btn fill" id="wa" href="#">निमंत्रण शेयर करें</a>
+  </div>
+  <div id="msg" role="status"></div>
+</section>
+
+<section class="band famband" id="parivar">
+  <h2>हमारा परिवार</h2>
+  <p class="sub">आपके स्वागत में आतुर</p>
+  <div class="wrap fam" id="fam"></div>
+</section>
+
+<section class="band" id="badhai">
+  <h2>नव-युगल को बधाई दें</h2>
+  <p class="sub">अपना शुभ संदेश लिखें — यह सीधे परिवार के WhatsApp पर जाएगा</p>
+  <form class="wish" id="wish">
+    <div class="chips" id="chips"></div>
+    <label>आपका नाम<input id="wn" autocomplete="name" maxlength="60" required></label>
+    <label>शुभकामना संदेश<textarea id="wm" maxlength="500" required></textarea></label>
+    <a class="btn fill" id="send" href="#badhai">WhatsApp पर बधाई भेजें</a>
+    <small>संदेश 74250 07167 पर भेजा जाएगा।</small>
+  </form>
+</section>
+
+<footer>
+  <b>दर्शनाभिलाषी — समस्त थोरी परिवार</b>
+  <p>प्रेषक: कालू राम, लक्ष्मण राम थोरी · उत्तराकांक्षी: भगवाना राम, मूलचन्द थोरी</p>
+  <p>मु. पो. मान जी की ढाणी, घाटवा, जिला डीडवाना-कुचामन</p>
+  <p class="tel">मो. 74250 07167 · 74258 48349</p>
+  <p style="font-size:14px;opacity:.8;margin-top:14px">प्रतिष्ठान: Stickify Printing Solutions Pvt. Ltd. Jaipur · Diamond Desert Camp (Jaisalmer)</p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const prog=[
+ ['श्री गणेश पूजन','02','बुधवार','प्रातः 09:15 बजे'],
+ ['बान','06','रविवार','प्रातः 10:15 बजे'],
+ ['चाक-भात','10','गुरुवार','दोपहर 11:15 बजे'],
+ ['प्रीतिभोज','10','गुरुवार','दोपहर 11:15 बजे से आपके आगमन तक',1],
+ ['बारात प्रस्थान','11','शुक्रवार','सायं 02:15 बजे — घाटवा से गुंगारा (सीकर)'],
+ ['निकासी','11','शुक्रवार','सायं 04:15 बजे'],
+ ['पाणिग्रहण संस्कार','11','शुक्रवार','रात्रि शुभ लग्नानुसार',1]
+];
+$('prog').innerHTML=prog.map(p=>`<li class="${p[4]?'hi':''}"><div class="t">${p[1]} दिसम्बर<small>${p[2]}</small></div><div class="dot"></div><div><h3>${p[0]}</h3><p>${p[3]}</p></div></li>`).join('');
+
+const fam=[
+ ['दर्शनाभिलाषी','मालूराम, भंवर लाल, सिताराम, पेमाराम, पनालाल, बजरंगलाल, लालचन्द, नरेश, अमित, प्रवीण एवं समस्त थोरी परिवार',1],
+ ['ननिहाल पक्ष','(मामाजी) गोपाल जी, नरसी जी, हनुमान जी, भूरा राम, बजरंग, भानाराम<br>(भाई) सुरेश, राजेंद्र, बलवीर परसवाल'],
+ ['बड़भती','हणमान जी, नानूराम जी, लाखाराम जी शेषमा<br>निवासी — सुलियावास (सीकर)'],
+ ['फुफा पक्ष','श्रीमती गोपाली देवी – श्री राजु जी घायल (निमावास)<br>श्रीमती मोहरी देवी – श्री छोटू जी सुला (सुलियावास)<br>श्रीमती ममता देवी – हनुमान जी सुला (सुलियावास)<br>श्रीमती सन्तोष देवी – प्रहलाद जी सारण (सुन्दारिया)'],
+ ['स्वागतकर्ता','रामेश्वर लाल, रामदेवाराम, हनुमानराम, झाबर मल, अशोक कुमार, विनोद, गणेश थोरी'],
+ ['विशेष आग्रह','लच्छाराम जी मंडिवाल, मूलचन्द जी, परमेश्वर जी राड (अमरपुरा)'],
+ ['बाल मनुहार','विकाश, दिनेश, पिन्टु, कार्तिक']
+];
+$('fam').innerHTML=fam.map(f=>`<div class="box${f[2]?' big':''}"><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+/* toran */
+let t='';
+for(let x=10;x<1200;x+=24){const y=14+Math.sin(x/1200*Math.PI*6)**2*28;t+=`<use href="#g" x="${x}" y="${y}"/>`}
+for(let x=50;x<1200;x+=100){t+=`<use href="#lf" x="${x}" y="8"/>`;for(let k=0;k<4;k++)t+=`<use href="#g" x="${x+12}" y="${46+k*14}"/>`}
+$('row').innerHTML=t;
+
+/* countdown */
+const target=new Date('2026-12-11T14:15:00+05:30').getTime();
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{const ms=target-Date.now();
+ if(ms<=0){$('cdText').textContent='शुभ विवाह की हार्दिक बधाई एवं शुभकामनाएँ!';$('count').style.display='none';return false}
+ const s=Math.floor(ms/1000);
+ $('d').textContent=Math.floor(s/86400);$('h').textContent=pad(Math.floor(s%86400/3600));
+ $('m').textContent=pad(Math.floor(s%3600/60));$('s').textContent=pad(s%60);return true};
+if(tick()){const iv=setInterval(()=>{if(!tick())clearInterval(iv)},1000)}
+
+/* music: soft tanpura drone + plucked melody (Web Audio, no file) */
+let ac=null,master=null,timer=null,playing=false,step=0;
+const SA=261.63,R=[1,9/8,5/4,45/32,3/2,5/3,15/8,2];
+const tune=[0,2,3,4,4,5,4,3,2,3,2,1,0,-1,0,0,4,5,7,7,6,5,4,3,4,5,4,3,2,1,0,-1];
+const pluck=(f,when,len=1.4,vol=.18)=>{const o=ac.createOscillator(),g=ac.createGain(),fl=ac.createBiquadFilter();
+ o.type='triangle';o.frequency.value=f;fl.type='lowpass';fl.frequency.value=2200;
+ g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol,when+.01);g.gain.exponentialRampToValueAtTime(.001,when+len);
+ o.connect(fl).connect(g).connect(master);o.start(when);o.stop(when+len+.05)};
+const drone=()=>{const n=ac.currentTime;[SA/2,SA*3/4,SA/2,SA/4].forEach((f,i)=>pluck(f,n+i*.6,2.6,.07))};
+const play=()=>{const n=ac.currentTime;const i=tune[step%tune.length];
+ if(i>=0)pluck(SA*R[i],n,1.2,.16);if(step%4===0)drone();step++};
+const startMusic=()=>{try{
+ if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.8;master.connect(ac.destination)}
+ ac.resume();if(!timer)timer=setInterval(play,600);playing=true;$('music').classList.add('on')}catch(e){}};
+const stopMusic=()=>{clearInterval(timer);timer=null;playing=false;$('music').classList.remove('on')};
+$('music').addEventListener('click',()=>playing?stopMusic():startMusic());
+
+/* open doors */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('openBtn').addEventListener('click',()=>{
+ startMusic();$('cover').classList.add('open');document.body.classList.remove('locked');
+ setTimeout(()=>$('cover').classList.add('gone'),reduce?0:1700);petals()});
+
+/* share, calendar */
+const url=location.href.split('#')[0];
+const text='शुभ विवाह — चि. धारा सिंह संग सौ. का. आरती | 11 दिसम्बर 2026 | आप सादर आमंत्रित हैं: '+url;
+$('wa').href='https://wa.me/?text='+encodeURIComponent(text);
+$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('शुभ विवाह — धारा सिंह संग आरती')+
+ '&dates=20261211T084500Z/20261211T183000Z&details='+encodeURIComponent('बारात प्रस्थान सायं 02:15 बजे, मान जी की ढाणी घाटवा से गुंगारा (सीकर)। '+url)+'&location='+encodeURIComponent('Gungara, Sikar, Rajasthan');
+$('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(url);$('msg').textContent='लिंक कॉपी हो गया!'}
+ catch(e){$('msg').textContent='कॉपी नहीं हो पाया — एड्रेस बार से लिंक कॉपी करें'}});
+
+/* badhai */
+const ready=['ढेरों बधाई! आप दोनों का जीवन प्रेम और खुशियों से भरा रहे।','नव-दंपत्ति को शुभ विवाह की हार्दिक शुभकामनाएँ!','भगवान आपकी जोड़ी सदा सलामत रखे।'];
+$('chips').innerHTML=ready.map((r,i)=>`<button type="button" data-i="${i}">${r.split('!')[0].slice(0,22)}…</button>`).join('');
+const upd=()=>{const n=$('wn').value.trim(),m=$('wm').value.trim();
+ $('send').href=(n&&m)?'https://wa.me/917425007167?text='+encodeURIComponent('धारा सिंह & आरती को बधाई 🌸\n\n'+m+'\n\n— '+n):'#badhai'};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('wm').value=ready[b.dataset.i];upd()}});
+$('wn').addEventListener('input',upd);$('wm').addEventListener('input',upd);
+$('send').addEventListener('click',e=>{if($('send').getAttribute('href')==='#badhai'){e.preventDefault();($('wn').value.trim()?$('wm'):$('wn')).focus()}});
+$('wish').addEventListener('submit',e=>e.preventDefault());
+
+/* petals */
+function petals(){if(reduce)return;let n=0;const drop=()=>{if(n++>45)return;const p=document.createElement('div');p.className='petal';
+ p.style.left=Math.random()*100+'vw';p.style.setProperty('--dx',(Math.random()*160-80)+'px');
+ p.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(p);
+ p.addEventListener('animationend',()=>p.remove());setTimeout(drop,380)};drop()}
+}
+</script>
+</body>
+</html>
